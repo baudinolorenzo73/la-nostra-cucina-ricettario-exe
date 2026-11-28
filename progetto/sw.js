@@ -1,8 +1,8 @@
 'use strict';
 const SCOPE=new URL(self.registration.scope);
 const PREFIX='lollo-ricettario:'+SCOPE.href+':';
-const CACHE=PREFIX+'v2.5.4';
-const FILES=['./access-config.js','./access.js','./index.html','./turni.html','./data-guard.js','./unified.js','./app.js','./appearance.js','./shopping.js','./community-shopping.js','./menu-calendar.js','./exports.js','./style.css','./features.css','./data.js','./recipes.json','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
+const CACHE=(PREFIX+'v2.5.4')+'-brand-20261128';
+const FILES=['./lollo-logo.png','./access-config.js','./access.js','./index.html','./turni.html','./data-guard.js','./unified.js','./app.js','./appearance.js','./shopping.js','./community-shopping.js','./menu-calendar.js','./exports.js','./style.css','./features.css','./data.js','./recipes.json','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 const ASSETS=new Set(FILES.map(p=>new URL(p,SCOPE).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(PREFIX)&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
